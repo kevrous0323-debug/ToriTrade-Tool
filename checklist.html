@@ -480,7 +480,7 @@
         <span class="section-icon">③</span>
         <div>
           <div>Sweep, puis le modèle d'entrée</div>
-          <div style="font-size:0.75rem; color:#8b949e; font-weight:400">« Pas de sweep, pas d’entrée » · puis Patience ou Agressif</div>
+          <div style="font-size:0.75rem; color:#8b949e; font-weight:400">« Pas de sweep, pas d’entrée » · jamais avant la clôture</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px">
@@ -491,12 +491,12 @@
     <div class="section-body">
       <div class="item" data-k="m" onclick="toggle(this)">
         <div class="checkbox"><span class="checkbox-tick">✓</span></div>
-        <span class="item-text"><b>⏳ Patience</b> : j'attends le <b>sweep</b> (mèche au-delà, retour), SL au-delà de sa mèche. Non coché = <b>⚡ Agressif</b> (entrée avant le sweep) = pas de trade</span>
+        <span class="item-text"><b>Sweep fait</b> : une mèche au-delà d'une liquidité (EQL / EQH, sommet / creux, PDH / PDL) qui revient (pin bar ou « in and out ») · j'attends la <b>clôture</b>. Non coché = <b>⛔ entrée anticipée</b> (avant le sweep ou avant la clôture) = pas de trade</span>
         <span class="item-tag tag-15m">OBLIG.</span>
       </div>
       <div class="item" data-k="ms" onclick="toggle(this)">
         <div class="checkbox"><span class="checkbox-tick">✓</span></div>
-        <span class="item-text"><b>Entrée confirmée</b> : market shift en <b>clôture 15 min</b> (KT : « BOS + iCHoCH · fin pullback »). Non coché = bougie de rejet après le sweep</span>
+        <span class="item-text"><b>Entrée confirmée</b> : market shift en <b>clôture 15 min</b>, puis retour dans la POI 15 min. Non coché = <b>🎯 agressive</b> à la clôture de la rejection, permise seulement si une porte est ouverte (POI dans la bande Fib 0,786 → 1, ou Order Block 1H valide)</span>
         <span class="item-tag tag-opt">A+</span>
       </div>
     </div>
@@ -647,7 +647,7 @@
     } else if (manqueOblig.length === 0 && ms && tm) {
       icon = '⭐'; titre = 'A+ — tu peux entrer'; sub = 'Les 5 règles d\'or sont cochées. Risque 0,10 %.'; v.classList.add('cat-aplus');
     } else if (manqueOblig.length === 0 && (ms || tm)) {
-      icon = '✅'; titre = 'A — tu peux entrer'; sub = (ms ? 'Hors fenêtre' : 'Sans market shift (entrée agressive)') + ' : une seule case jaune manque. Risque 0,10 %.'; v.classList.add('cat-a');
+      icon = '✅'; titre = 'A — tu peux entrer'; sub = (ms ? 'Hors fenêtre' : 'Sans market shift (entrée agressive : porte ouverte ?)') + ' : une seule case jaune manque. Risque 0,10 %.'; v.classList.add('cat-a');
     } else {
       icon = '❌'; titre = 'Pas de trade (pour l\'instant)'; v.classList.add('cat-non');
       sub = manqueOblig.length ? 'Il manque des cases obligatoires :' : 'Il manque à la fois le market shift et le timing : c\'est un B ou un C.';
